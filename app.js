@@ -152,6 +152,7 @@ function updateDisplay() {
 
   document.getElementById("title").textContent = getTitle(info.level);
   document.getElementById("level").textContent = info.level;
+  document.title = "Skill Sheet - Level " + info.level;
   document.getElementById("xp-fill").style.width = percent + "%";
   document.getElementById("month-xp").textContent = monthXP;
   
