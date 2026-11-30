@@ -145,6 +145,21 @@ function renderWeek() {
   }
 }
 
+function getStreak() {
+  let streak = 0;
+  const day = new Date();
+
+  if ((dayLog[day.toDateString()] || 0) < 1) {
+    day.setDate(day.getDate() - 1);
+  }
+
+  while ((dayLog[day.toDateString()] || 0) >= 1) {
+    streak = streak + 1;
+    day.setDate(day.getDate() - 1);
+  }
+
+  return streak;
+}
 
 function updateDisplay() {
   const info = getLevelInfo(totalXP);
@@ -189,7 +204,8 @@ function updateDisplay() {
   const todayXpDisplay = document.getElementById("today-xp");
   todayXpDisplay.textContent = getTodayXP();
   renderWeek();
-
+  const streakDisplay = document.getElementById("streak");
+  streakDisplay.textContent = getStreak();
   renderStats();
 }
 
