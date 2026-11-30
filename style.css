@@ -269,3 +269,8 @@ h1 {
     border-color: #4cc9f0;
     color: #e8ecf8;
 }
+
+#streak {
+    color: #ffb020;
+    font-weight: 700;
+}

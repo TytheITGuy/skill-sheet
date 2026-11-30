@@ -204,8 +204,11 @@ function updateDisplay() {
   const todayXpDisplay = document.getElementById("today-xp");
   todayXpDisplay.textContent = getTodayXP();
   renderWeek();
+
   const streakDisplay = document.getElementById("streak");
-  streakDisplay.textContent = getStreak();
+  const streakNow = getStreak();
+  streakDisplay.textContent = streakNow >= 3 ? streakNow + " 🔥" : streakNow;
+
   renderStats();
 }
 
