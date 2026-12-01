@@ -26,6 +26,8 @@ const habits = [
 
 
 const MAX_LEVEL = 100;
+const MILESTONES = [3, 7, 14, 21, 28];
+
 
 function xpToNext(level) {
   return 100 + level * 4;
@@ -73,7 +75,6 @@ if (lastMonth !== monthKey) {
   monthXP = 0;
   monthDone = {};
   localStorage.setItem("lastMonth", monthKey);
-  localStorage.setItem("monthDone", JSON.stringify(monthDone));
   save();
 }
 
@@ -165,6 +166,40 @@ function getStreak() {
   return streak;
 }
 
+function renderTree() {
+  const treeList = document.getElementById("tree-list");
+  treeList.innerHTML = "";
+
+  habits.forEach(function (habit) {
+    const done = monthDone[habit.id] || 0;
+
+    const row = document.createElement("div");
+    row.className = "tree-row";
+    row.style.setProperty("--c", habit.color);
+
+    const label = document.createElement("h3");
+    label.textContent = habit.name + " (" + done + " days)";
+    row.appendChild(label);
+
+    const nodes = document.createElement("div");
+    nodes.className = "tree-nodes";
+
+    MILESTONES.forEach(function (goal) {
+      const node = document.createElement("div");
+      node.className = "tree-node";
+      node.textContent = goal;
+      node.classList.toggle("unlocked", done >= goal);
+      nodes.appendChild(node);
+    });
+
+    row.appendChild(nodes);
+    treeList.appendChild(row);
+  });
+}
+
+
+
+
 function updateDisplay() {
   const info = getLevelInfo(totalXP);
   const percent = (info.xpIntoLevel / info.xpNeeded) * 100;
@@ -212,6 +247,8 @@ function updateDisplay() {
   const streakDisplay = document.getElementById("streak");
   const streakNow = getStreak();
   streakDisplay.textContent = streakNow >= 3 ? streakNow + " 🔥" : streakNow;
+
+  renderTree();
 
   renderStats();
 }
