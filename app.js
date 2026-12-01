@@ -6,6 +6,7 @@ let progress = JSON.parse(localStorage.getItem("progress")) || {};
 let monthXP = Number(localStorage.getItem("monthXP")) || 0;
 let stats = JSON.parse(localStorage.getItem("stats")) || { completions:  {} };
 let dayLog = JSON.parse(localStorage.getItem("dayLog")) || {};
+let monthDone = JSON.parse(localStorage.getItem("monthDone")) || {};
 
 const oldDoneIds = localStorage.getItem("doneIds");
 if (oldDoneIds) {
@@ -58,6 +59,7 @@ function save() {
   localStorage.setItem("progress", JSON.stringify(progress));
   localStorage.setItem("stats", JSON.stringify(stats));
   localStorage.setItem("dayLog", JSON.stringify(dayLog));
+  localStorage.setItem("monthDone", JSON.stringify(monthDone));
   
 }
 
@@ -69,7 +71,9 @@ const lastMonth = localStorage.getItem("lastMonth");
 
 if (lastMonth !== monthKey) {
   monthXP = 0;
+  monthDone = {};
   localStorage.setItem("lastMonth", monthKey);
+  localStorage.setItem("monthDone", JSON.stringify(monthDone));
   save();
 }
 
@@ -224,6 +228,11 @@ function setAmount(habit, newAmount) {
   totalXP = totalXP + change * habit.xp;
   monthXP = monthXP + change * habit.xp;
   stats.completions[habit.id] = Math.max((stats.completions[habit.id] || 0) + change, 0);
+   if (oldAmount < 1 && newAmount >= 1) {
+    monthDone[habit.id] = (monthDone[habit.id] || 0) + 1;
+  } else if (oldAmount >= 1 && newAmount < 1) {
+    monthDone[habit.id] = Math.max((monthDone[habit.id] || 0) - 1, 0);
+  }
 
   xpDisplay.textContent = totalXP;
   save();
