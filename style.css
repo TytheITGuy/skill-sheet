@@ -304,3 +304,49 @@ h1 {
     font-size: 28px;
     font-weight: 700;
 }
+
+.tree-column {
+    position: relative;
+    background: linear-gradient(180deg, #1c2a4d, #121a33);
+}
+
+.tree-column::before {
+    content: "";
+    position: absolute;
+    top: 90px;
+    bottom: 50px;
+    left: 50%;
+    width: 2px;
+    background-color: #2a3a66;
+}
+
+.tree-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.tree-node {
+    background-color: #0b1020;
+}
+
+.tree-node.unlocked {
+    background-color: var(--c);
+}
+
+.tree-name {
+    font-size: 11px;
+    color: #8f9bc4;
+    text-align: center;
+}
+
+.tree-togo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--c);
+}
+

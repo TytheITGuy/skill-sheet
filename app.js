@@ -18,10 +18,10 @@ if (oldDoneIds) {
 }
 
 const habits = [
-  { id: "exercise", name: "Exercise", desc: "Walk or run 5 miles", xp: 50, days: [1, 2, 3, 4, 5], color: "#ff4d5a" },
-  { id: "coding", name: "Coding", desc: "Study coding exercises", xp: 30, days: [0, 1, 2, 3, 4, 5, 6], color: "#5c86ff" },
-  { id: "jobs", name: "Jobs", desc: "Apply for jobs", xp: 20, days: [1, 2, 3, 4, 5], color: "#ffb020" },
-  { id: "reading", name: "Reading", desc: "Read one chapter of a book", xp: 10, days: [0, 1, 2, 3, 4, 5, 6], color: "#2ee07f" },
+  { id: "exercise", name: "Exercise", desc: "Walk or run 5 miles", xp: 50, days: [1, 2, 3, 4, 5], color: "#ff4d5a", names: ["Boots Laced", "Iron Legs", "Marathon Month", "Pathfinder", "Centurion Stride"] },
+  { id: "coding", name: "Coding", desc: "Study coding exercises", xp: 30, days: [0, 1, 2, 3, 4, 5, 6], color: "#5c86ff", names: ["Hello, World", "Bug Hunter", "Commit Streak", "Full-Stack Apprentice", "Job-Ready Dev"] },
+  { id: "jobs", name: "Jobs", desc: "Apply for jobs", xp: 20, days: [1, 2, 3, 4, 5], color: "#ffb020", names: ["Getting Started", "Building Momentum", "Steady Habit", "Going Strong", "Mastery"] },
+  { id: "reading", name: "Reading", desc: "Read one chapter of a book", xp: 10, days: [0, 1, 2, 3, 4, 5, 6], color: "#2ee07f", names: ["Chapter One", "Bookworm", "Half a Tome", "Deep Reader", "Lorekeeper"] },
 ];
 
 
@@ -187,17 +187,34 @@ function renderTree() {
     column.appendChild(total);
 
     MILESTONES.slice().reverse().forEach(function (goal) {
+      const step = document.createElement("div");
+      step.className = "tree-step";
+
       const node = document.createElement("div");
       node.className = "tree-node";
       node.textContent = goal;
       node.classList.toggle("unlocked", done >= goal);
-      column.appendChild(node);
+      step.appendChild(node);
+
+      const label = document.createElement("div");
+      label.className = "tree-name";
+      label.textContent = habit.names[MILESTONES.indexOf(goal)];
+      step.appendChild(label);
+
+      column.appendChild(step);
     });
+
+    const next = MILESTONES.find(function (goal) {
+      return done < goal;
+    });
+    const togo = document.createElement("div");
+    togo.className = "tree-togo";
+    togo.textContent = next === undefined ? "MAXED" : (next - Math.floor(done)) + " TO GO";
+    column.appendChild(togo);
 
     treeList.appendChild(column);
   });
 }
-
 
 
 function updateDisplay() {
