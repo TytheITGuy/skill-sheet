@@ -173,30 +173,30 @@ function renderTree() {
   habits.forEach(function (habit) {
     const done = monthDone[habit.id] || 0;
 
-    const row = document.createElement("div");
-    row.className = "tree-row";
-    row.style.setProperty("--c", habit.color);
+    const column = document.createElement("div");
+    column.className = "tree-column";
+    column.style.setProperty("--c", habit.color);
 
-    const label = document.createElement("h3");
-    label.textContent = habit.name + " (" + done + " days)";
-    row.appendChild(label);
+    const name = document.createElement("h3");
+    name.textContent = habit.name;
+    column.appendChild(name);
 
-    const nodes = document.createElement("div");
-    nodes.className = "tree-nodes";
+    const total = document.createElement("div");
+    total.className = "tree-total";
+    total.textContent = Math.floor(done);
+    column.appendChild(total);
 
-    MILESTONES.forEach(function (goal) {
+    MILESTONES.slice().reverse().forEach(function (goal) {
       const node = document.createElement("div");
       node.className = "tree-node";
       node.textContent = goal;
       node.classList.toggle("unlocked", done >= goal);
-      nodes.appendChild(node);
+      column.appendChild(node);
     });
 
-    row.appendChild(nodes);
-    treeList.appendChild(row);
+    treeList.appendChild(column);
   });
 }
-
 
 
 
@@ -265,11 +265,7 @@ function setAmount(habit, newAmount) {
   totalXP = totalXP + change * habit.xp;
   monthXP = monthXP + change * habit.xp;
   stats.completions[habit.id] = Math.max((stats.completions[habit.id] || 0) + change, 0);
-   if (oldAmount < 1 && newAmount >= 1) {
-    monthDone[habit.id] = (monthDone[habit.id] || 0) + 1;
-  } else if (oldAmount >= 1 && newAmount < 1) {
-    monthDone[habit.id] = Math.max((monthDone[habit.id] || 0) - 1, 0);
-  }
+  monthDone[habit.id] = Math.max((monthDone[habit.id] || 0) + change, 0);
 
   xpDisplay.textContent = totalXP;
   save();
