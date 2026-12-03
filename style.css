@@ -350,3 +350,65 @@ h1 {
     color: var(--c);
 }
 
+#reward-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+#reward-form input {
+    padding: 8px;
+    border: 2px solid #2a3a66;
+    border-radius: 8px;
+    background-color: #16213e;
+    color: #e8ecf8;
+    font-family: inherit;
+}
+
+#reward-level {
+    width: 70px;
+}
+
+#reward-text {
+    flex: 1;
+}
+
+#reward-form button,
+.reward button {
+    padding: 8px 14px;
+    border: 2px solid #2a3a66;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #8f9bc4;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#reward-form button:hover,
+.reward button:hover {
+    border-color: #4cc9f0;
+    color: #e8ecf8;
+}
+
+#rewards-list {
+    list-style: none;
+    padding: 0;
+}
+
+.reward {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border: 2px solid #2a3a66;
+    border-radius: 10px;
+    background-color: #16213e;
+    color: #8f9bc4;
+    font-size: 16px;
+}
+
+.reward.unlocked {
+    border-color: #ffd60a;
+    color: #ffd60a;
+    box-shadow: 0 0 10px rgba(255, 214, 10, 0.4);
+}

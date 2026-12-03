@@ -221,10 +221,26 @@ function renderTree() {
 function renderRewards() {
   const list = document.getElementById("rewards-list");
   list.innerHTML = "";
+  const currentLevel = getLevelInfo(totalXP).level;
 
-  rewards.forEach(function (reward) {
+  rewards.forEach(function (reward, index) {
     const li = document.createElement("li");
-    li.textContent = "Level " + reward.level + ": " + reward.text;
+    li.className = "reward";
+    li.classList.toggle("unlocked", currentLevel >= reward.level);
+
+    const text = document.createElement("span");
+    text.textContent = "Level " + reward.level + ": " + reward.text;
+    li.appendChild(text);
+
+    const remove = document.createElement("button");
+    remove.textContent = "x";
+    remove.addEventListener("click", function () {
+      rewards.splice(index, 1);
+      save();
+      renderRewards();
+    });
+    li.appendChild(remove);
+
     list.appendChild(li);
   });
 }
