@@ -414,3 +414,26 @@ dateDisplay.textContent = new Date().toLocaleDateString("en-US", {
   month: "long",
   day: "numeric",
 });
+
+const rewardLevelInput = document.getElementById("reward-level");
+const rewardTextInput = document.getElementById("reward-text");
+const rewardAddButton = document.getElementById("reward-add");
+
+rewardAddButton.addEventListener("click", function () {
+  const level = Number(rewardLevelInput.value);
+  const text = rewardTextInput.value.trim();
+
+  if (level < 1 || level > MAX_LEVEL || text === "") {
+    return;
+  }
+
+  rewards.push({ level: level, text: text });
+  rewards.sort(function (a, b) {
+    return a.level - b.level;
+  });
+  save();
+  renderRewards();
+
+  rewardLevelInput.value = "";
+  rewardTextInput.value = "";
+});
