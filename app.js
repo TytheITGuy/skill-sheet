@@ -7,6 +7,7 @@ let monthXP = Number(localStorage.getItem("monthXP")) || 0;
 let stats = JSON.parse(localStorage.getItem("stats")) || { completions:  {} };
 let dayLog = JSON.parse(localStorage.getItem("dayLog")) || {};
 let monthDone = JSON.parse(localStorage.getItem("monthDone")) || {};
+let rewards = JSON.parse(localStorage.getItem("rewards")) || [];
 
 const oldDoneIds = localStorage.getItem("doneIds");
 if (oldDoneIds) {
@@ -62,6 +63,7 @@ function save() {
   localStorage.setItem("stats", JSON.stringify(stats));
   localStorage.setItem("dayLog", JSON.stringify(dayLog));
   localStorage.setItem("monthDone", JSON.stringify(monthDone));
+  localStorage.setItem("rewards", JSON.stringify(rewards));
   
 }
 
@@ -216,6 +218,17 @@ function renderTree() {
   });
 }
 
+function renderRewards() {
+  const list = document.getElementById("rewards-list");
+  list.innerHTML = "";
+
+  rewards.forEach(function (reward) {
+    const li = document.createElement("li");
+    li.textContent = "Level " + reward.level + ": " + reward.text;
+    list.appendChild(li);
+  });
+}
+
 
 function updateDisplay() {
   const info = getLevelInfo(totalXP);
@@ -267,7 +280,9 @@ function updateDisplay() {
 
   renderTree();
 
+  renderRewards();
   renderStats();
+
 }
 
 updateDisplay();
