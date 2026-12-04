@@ -221,6 +221,12 @@ function renderTree() {
 function renderRewards() {
   const list = document.getElementById("rewards-list");
   list.innerHTML = "";
+  if (rewards.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "No rewards yet. Add one above!";
+    list.appendChild(empty);
+    return;
+  }
   const currentLevel = getLevelInfo(totalXP).level;
 
   rewards.forEach(function (reward, index) {
