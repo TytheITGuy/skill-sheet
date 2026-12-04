@@ -412,3 +412,9 @@ h1 {
     color: #ffd60a;
     box-shadow: 0 0 10px rgba(255, 214, 10, 0.4);
 }
+
+#reward-form input:focus {
+    outline: none;
+    border-color: #4cc9f0;
+    box-shadow: 0 0 8px #4cc9f0;
+}
