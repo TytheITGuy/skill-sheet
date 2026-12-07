@@ -408,6 +408,7 @@ const tabButtons = document.querySelectorAll(".tab-button");
 const tabPanels = document.querySelectorAll(".tab-panel");
 
 function showTab(name) {
+  localStorage.setItem("lastTab", name);
   tabPanels.forEach(function (panel) {
     panel.classList.toggle("active", panel.id === name);
   });
@@ -422,7 +423,7 @@ tabButtons.forEach(function (button) {
   });
 });
 
-showTab("habits");
+showTab(localStorage.getItem("lastTab") || "habits");
 
 function getTitle(level) {
   for (const t of titles){
