@@ -427,3 +427,13 @@ footer {
     letter-spacing: 1px;
 }
 
+@media (max-width: 480px) {
+    #tree-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tree-node {
+        width: 36px;
+        height: 36px;
+    }
+}
