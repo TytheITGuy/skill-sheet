@@ -353,6 +353,7 @@ function renderHabits() {
 
     const minus = document.createElement("button");
     minus.textContent = "-";
+    minus.setAttribute("aria-label", "Remove one " + habit.name);
     minus.addEventListener("click", function (event) {
       event.stopPropagation();
       setAmount(habit, Math.max((progress[habit.id] || 0) - 1, 0));
@@ -363,6 +364,7 @@ function renderHabits() {
 
     const plus = document.createElement("button");
     plus.textContent = "+";
+    plus.setAttribute("aria-label", "Add one " + habit.name);
     plus.addEventListener("click", function (event) {
       event.stopPropagation();
       setAmount(habit, (progress[habit.id] || 0) + 1);
@@ -459,3 +461,4 @@ rewardAddButton.addEventListener("click", function () {
   rewardLevelInput.value = "";
   rewardTextInput.value = "";
 });
+
