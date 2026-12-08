@@ -313,13 +313,28 @@ updateDisplay();
 
 const habitList = document.getElementById("habit-list");
 
+function showLevelUp(level) {
+  const banner = document.getElementById("level-up");
+  banner.textContent = "LEVEL UP! You reached level " + level;
+  banner.classList.add("show");
+
+  setTimeout(function () {
+    banner.classList.remove("show");
+  }, 3000);
+}
+
 function setAmount(habit, newAmount) {
   const oldAmount = progress[habit.id] || 0;
   const change = newAmount - oldAmount;
 
+  const levelBefore = getLevelInfo(totalXP).level;
   progress[habit.id] = newAmount;
   totalXP = totalXP + change * habit.xp;
   monthXP = monthXP + change * habit.xp;
+  const levelAfter = getLevelInfo(totalXP).level;
+  if (levelAfter > levelBefore) {
+    showLevelUp(levelAfter);
+  }
   stats.completions[habit.id] = Math.max((stats.completions[habit.id] || 0) + change, 0);
   monthDone[habit.id] = Math.max((monthDone[habit.id] || 0) + change, 0);
 

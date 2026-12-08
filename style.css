@@ -453,3 +453,18 @@ footer {
     background-color: #ff4d5a;
     color: #0b1020;
 }
+
+#level-up {
+    display: none;
+    padding: 8px;
+    border: 2px solid #ffd60a;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 700;
+    color: #ffd60a;
+    box-shadow: 0 0 12px rgba(255, 214, 10, 0.5);
+}
+
+#level-up.show {
+    display: block;
+}
