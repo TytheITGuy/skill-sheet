@@ -465,3 +465,15 @@ rewardAddButton.addEventListener("click", function () {
   rewardTextInput.value = "";
 });
 
+const resetButton = document.getElementById("reset-all");
+
+resetButton.addEventListener("click", function () {
+  const keys = ["totalXP", "monthXP", "progress", "stats", "dayLog", "monthDone", "rewards", "habits", "lastDate", "lastMonth", "lastTab"];
+
+  if (confirm("Delete ALL your progress? This cannot be undone.")) {
+    keys.forEach(function (key) {
+      localStorage.removeItem(key);
+    });
+    location.reload();
+  }
+});

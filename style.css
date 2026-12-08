@@ -437,3 +437,19 @@ footer {
         height: 36px;
     }
 }
+
+#reset-all {
+    margin-top: 24px;
+    padding: 8px 14px;
+    border: 2px solid #ff4d5a;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #ff4d5a;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#reset-all:hover {
+    background-color: #ff4d5a;
+    color: #0b1020;
+}
