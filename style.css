@@ -477,3 +477,17 @@ h1, h2, h3 {
 .week-day, .tree-node, .tree-total, .xp-badge, .stepper span {
     font-family: "IBM Plex Mono", monospace;
 }
+
+.xp-bar {
+    padding: 3px;
+    background-color: #06090f;
+    border: 3px solid #b8892b;
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(255, 200, 61, 0.35);
+}
+
+.xp-fill {
+    background: linear-gradient(90deg, #34e0d0, #7c9bff 60%, #c86bff);
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px);
+    mask-image: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px);
+}
