@@ -5,7 +5,7 @@ body {
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
   color: #e8ecf8;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Figtree", sans-serif;
   max-width: 600px;
   margin: 0 auto;
   padding: 16px;
@@ -467,4 +467,13 @@ footer {
 
 #level-up.show {
     display: block;
+}
+
+h1, h2, h3 {
+    font-family: "Chakra Petch", sans-serif;
+}
+
+#level, #xp, #month-xp, #today-xp, #streak,
+.week-day, .tree-node, .tree-total, .xp-badge, .stepper span {
+    font-family: "IBM Plex Mono", monospace;
 }
