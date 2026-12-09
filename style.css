@@ -491,3 +491,26 @@ h1, h2, h3 {
     -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px);
     mask-image: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px);
 }
+
+.tree-column {
+    border: 2px solid #2a3a66;
+    border-top: 4px solid var(--c);
+    box-shadow: 0 -6px 12px -8px var(--c);
+}
+
+#tree-root {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+#tree-level {
+    padding: 5px 18px;
+    border-radius: 999px;
+    background-color: #e8ecf8;
+    color: #0b1020;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}

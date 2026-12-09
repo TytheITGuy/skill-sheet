@@ -171,6 +171,7 @@ function getStreak() {
 function renderTree() {
   const treeList = document.getElementById("tree-list");
   treeList.innerHTML = "";
+  document.getElementById("tree-level").textContent = "LEVEL " + getLevelInfo(totalXP).level;
   document.getElementById("tree-count").textContent =
     "(" + habits.length + (habits.length === 1 ? " habit)" : " habits)");
 
