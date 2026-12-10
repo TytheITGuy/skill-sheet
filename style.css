@@ -528,3 +528,27 @@ h1, h2, h3 {
     stroke: #2a3a66;
     stroke-width: 6;
 }
+
+.ring {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 56px;
+    height: 56px;
+}
+
+.ring-track {
+    fill: none;
+    stroke: #2a3a66;
+    stroke-width: 6;
+}
+
+.ring-fill {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transform-box: fill-box;
+}

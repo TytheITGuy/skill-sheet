@@ -345,8 +345,10 @@ function setAmount(habit, newAmount) {
   updateDisplay();
 }
 
-function makeRing() {
+function makeRing(fraction) {
   const svgNS = "http://www.w3.org/2000/svg";
+  const radius = 24;
+  const circumference = 2 * Math.PI * radius;
 
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("viewBox", "0 0 56 56");
@@ -355,9 +357,18 @@ function makeRing() {
   const track = document.createElementNS(svgNS, "circle");
   track.setAttribute("cx", "28");
   track.setAttribute("cy", "28");
-  track.setAttribute("r", "24");
+  track.setAttribute("r", radius);
   track.setAttribute("class", "ring-track");
   svg.appendChild(track);
+
+  const fill = document.createElementNS(svgNS, "circle");
+  fill.setAttribute("cx", "28");
+  fill.setAttribute("cy", "28");
+  fill.setAttribute("r", radius);
+  fill.setAttribute("class", "ring-fill");
+  fill.setAttribute("stroke-dasharray", circumference);
+  fill.setAttribute("stroke-dashoffset", circumference * (1 - Math.min(fraction, 1)));
+  svg.appendChild(fill);
 
   return svg;
 }
@@ -407,9 +418,8 @@ function renderHabits() {
     stepper.appendChild(count);
     stepper.appendChild(plus);
     card.appendChild(stepper);
-    card.appendChild(makeRing());
 
-
+    card.appendChild(makeRing(progress[habit.id] || 0));
 
     if (!habit.days.includes(todayNumber)) {
       card.classList.add("rest");
