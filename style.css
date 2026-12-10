@@ -552,3 +552,20 @@ h1, h2, h3 {
     transform-origin: center;
     transform-box: fill-box;
 }
+
+.ring-text {
+    fill: #e8ecf8;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.ring.full .ring-fill {
+    filter: drop-shadow(0 0 4px var(--c));
+}
+
+.ring.full .ring-text {
+    fill: var(--c);
+}

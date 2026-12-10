@@ -370,6 +370,15 @@ function makeRing(fraction) {
   fill.setAttribute("stroke-dashoffset", circumference * (1 - Math.min(fraction, 1)));
   svg.appendChild(fill);
 
+  const label = document.createElementNS(svgNS, "text");
+  label.setAttribute("x", "28");
+  label.setAttribute("y", "28");
+  label.setAttribute("class", "ring-text");
+  label.textContent = fraction;
+  svg.appendChild(label);
+
+  svg.classList.toggle("full", fraction >= 1);
+
   return svg;
 }
 function renderHabits() {
