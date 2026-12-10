@@ -345,7 +345,22 @@ function setAmount(habit, newAmount) {
   updateDisplay();
 }
 
+function makeRing() {
+  const svgNS = "http://www.w3.org/2000/svg";
 
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 56 56");
+  svg.setAttribute("class", "ring");
+
+  const track = document.createElementNS(svgNS, "circle");
+  track.setAttribute("cx", "28");
+  track.setAttribute("cy", "28");
+  track.setAttribute("r", "24");
+  track.setAttribute("class", "ring-track");
+  svg.appendChild(track);
+
+  return svg;
+}
 function renderHabits() {
   habitList.innerHTML = "";
   const todayNumber = new Date().getDay();
@@ -392,6 +407,7 @@ function renderHabits() {
     stepper.appendChild(count);
     stepper.appendChild(plus);
     card.appendChild(stepper);
+    card.appendChild(makeRing());
 
 
 

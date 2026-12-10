@@ -514,3 +514,17 @@ h1, h2, h3 {
     font-weight: 700;
     letter-spacing: 3px;
 }
+
+.ring {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 56px;
+    height: 56px;
+}
+
+.ring-track {
+    fill: none;
+    stroke: #2a3a66;
+    stroke-width: 6;
+}
