@@ -549,3 +549,16 @@ exportButton.addEventListener("click", function () {
   backupBox.value = JSON.stringify(getBackup(), null, 2);
 });
 
+const downloadButton = document.getElementById("download-data");
+
+downloadButton.addEventListener("click", function () {
+  const blob = new Blob([JSON.stringify(getBackup(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "skill-sheet-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
