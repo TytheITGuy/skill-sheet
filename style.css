@@ -569,3 +569,36 @@ h1, h2, h3 {
 .ring.full .ring-text {
     fill: var(--c);
 }
+
+#backup-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+#backup-actions button {
+    padding: 8px 14px;
+    border: 2px solid #2a3a66;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #8f9bc4;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#backup-actions button:hover {
+    border-color: #4cc9f0;
+    color: #e8ecf8;
+}
+
+#backup-text {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #2a3a66;
+    border-radius: 8px;
+    background-color: #16213e;
+    color: #e8ecf8;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+}

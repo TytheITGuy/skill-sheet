@@ -528,3 +528,24 @@ resetButton.addEventListener("click", function () {
     location.reload();
   }
 });
+
+const DATA_KEYS = ["totalXP", "monthXP", "progress", "stats", "dayLog", "monthDone", "rewards", "habits", "lastDate", "lastMonth", "lastTab"];
+
+function getBackup() {
+  const backup = {};
+  DATA_KEYS.forEach(function (key) {
+    const value = localStorage.getItem(key);
+    if (value !== null) {
+      backup[key] = value;
+    }
+  });
+  return backup;
+}
+
+const exportButton = document.getElementById("export-data");
+const backupBox = document.getElementById("backup-text");
+
+exportButton.addEventListener("click", function () {
+  backupBox.value = JSON.stringify(getBackup(), null, 2);
+});
+
