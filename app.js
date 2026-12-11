@@ -562,3 +562,28 @@ downloadButton.addEventListener("click", function () {
 
   URL.revokeObjectURL(url);
 });
+
+const importInput = document.getElementById("import-file");
+
+importInput.addEventListener("change", function () {
+  const file = importInput.files[0];
+  if (!file) {
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function () {
+    try {
+      const data = JSON.parse(reader.result);
+      Object.keys(data).forEach(function (key) {
+        if (DATA_KEYS.includes(key)) {
+          localStorage.setItem(key, data[key]);
+        }
+      });
+      location.reload();
+    } catch (error) {
+      alert("That file isn't a valid backup.");
+    }
+  };
+  reader.readAsText(file);
+});

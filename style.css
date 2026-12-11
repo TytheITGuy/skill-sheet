@@ -602,3 +602,8 @@ h1, h2, h3 {
     font-family: "IBM Plex Mono", monospace;
     font-size: 12px;
 }
+
+#import-file {
+    color: #8f9bc4;
+    font-family: inherit;
+}
